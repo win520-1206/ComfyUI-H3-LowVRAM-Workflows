@@ -1,11 +1,11 @@
 {
-  "release": "v1.1.0",
-  "date": "2026-11-12T21:56:37.385067",
-  "status": "static_passed_generation_coverage_partial",
+  "release": "v1.2.0",
+  "date": "2026-12-22",
+  "status": "four_modes_124_frames_dual_output_checked",
   "workflows": [
     {
       "workflow": "01_text_to_video.json",
-      "sha256": "135ee6eb027f633cf8bb42105844207033aab60fc1cc7b39ca298bc2aaf0c833",
+      "sha256": "00e04fbd90a226523497cf89629bedc739a9e5a6b780e78fc35d28ad1dbd25a9",
       "steps": 8,
       "sampler": "euler",
       "scheduler": "simple",
@@ -16,12 +16,28 @@
       "lora": "minimax_h3_fl2v_turbo_8step_v1.0_768p_comfyui_bf16.safetensors",
       "links_valid": true,
       "sampling_parameters_match_current_local_workflow": true,
-      "generation": "measured_and_user_accepted",
-      "manual_frontend_import_after_update": "not_retested"
+      "generation": "dual_output_media_checked",
+      "frontend_import": "automated_edge",
+      "frame_count": 124,
+      "fps": 24,
+      "video_rgb_identical": true,
+      "audio_seconds": 5.1667,
+      "wall_seconds": 542.09,
+      "peak_system_used_gib": 29.834,
+      "peak_gpu_mib": 7663,
+      "sampled_frames": [
+        0,
+        24,
+        48,
+        72,
+        96,
+        123
+      ],
+      "maintainer_visual_acceptance": true
     },
     {
       "workflow": "02_image_to_video.json",
-      "sha256": "5bd7cd0924a99bab19985a8ad7d10ce7f28f065a9689e7fb85d58438c40a8c9f",
+      "sha256": "5caf5235e67ba7fbc2d55e153f9eab4e17b74efc0b1b7a24e89940570aec31f0",
       "steps": 8,
       "sampler": "euler",
       "scheduler": "simple",
@@ -32,12 +48,28 @@
       "lora": "minimax_h3_fl2v_turbo_8step_v1.0_768p_comfyui_bf16.safetensors",
       "links_valid": true,
       "sampling_parameters_match_current_local_workflow": true,
-      "generation": "pending",
-      "manual_frontend_import_after_update": "not_retested"
+      "generation": "dual_output_media_checked",
+      "frontend_import": "automated_edge",
+      "frame_count": 124,
+      "fps": 24,
+      "video_rgb_identical": true,
+      "audio_seconds": 5.1667,
+      "wall_seconds": 590.25,
+      "peak_system_used_gib": 30.529,
+      "peak_gpu_mib": 7407,
+      "sampled_frames": [
+        0,
+        24,
+        48,
+        72,
+        96,
+        123
+      ],
+      "maintainer_visual_acceptance": true
     },
     {
       "workflow": "03_first_last_frame.json",
-      "sha256": "a66ab47be37798f304d7cacc945a75c74eb129f3006d30dc4961cce4f07cd3ba",
+      "sha256": "232434859659ffb94cd6c4f230299cba707d4b30fbd7db83f31d239d250920dd",
       "steps": 8,
       "sampler": "euler",
       "scheduler": "simple",
@@ -48,12 +80,28 @@
       "lora": "minimax_h3_fl2v_turbo_8step_v1.0_768p_comfyui_bf16.safetensors",
       "links_valid": true,
       "sampling_parameters_match_current_local_workflow": true,
-      "generation": "pending",
-      "manual_frontend_import_after_update": "not_retested"
+      "generation": "dual_output_media_checked",
+      "frontend_import": "automated_edge",
+      "frame_count": 124,
+      "fps": 24,
+      "video_rgb_identical": true,
+      "audio_seconds": 5.1667,
+      "wall_seconds": 631.85,
+      "peak_system_used_gib": 29.916,
+      "peak_gpu_mib": 7363,
+      "sampled_frames": [
+        0,
+        24,
+        48,
+        72,
+        96,
+        123
+      ],
+      "maintainer_visual_acceptance": true
     },
     {
       "workflow": "04_reference_to_video.json",
-      "sha256": "90c717a3852891f3b30ca8adbf7563729aa3e5883ebc74ce284d52b6584e2e3a",
+      "sha256": "25aa1752cc0b3ff2c983f21600557ccf3adde248c369f7a5ebb3eca614543db6",
       "steps": 8,
       "sampler": "euler",
       "scheduler": "simple",
@@ -64,11 +112,28 @@
       "lora": "minimax_h3_ref2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors",
       "links_valid": true,
       "sampling_parameters_match_current_local_workflow": true,
-      "generation": "measured_and_user_accepted",
-      "manual_frontend_import_after_update": "not_retested"
+      "generation": "dual_output_media_checked",
+      "frontend_import": "automated_edge",
+      "frame_count": 124,
+      "fps": 24,
+      "video_rgb_identical": true,
+      "audio_seconds": 5.1667,
+      "wall_seconds": 627.8,
+      "peak_system_used_gib": 30.074,
+      "peak_gpu_mib": 7680,
+      "sampled_frames": [
+        0,
+        24,
+        48,
+        72,
+        96,
+        123
+      ],
+      "maintainer_visual_acceptance": true
     }
   ],
-  "measured_runs": [
+  "private_path_and_secret_scan": "passed",
+  "v1_1_measured_runs": [
     {
       "mode": "t2v",
       "frames": 124,
@@ -82,6 +147,12 @@
       "user_accepted": true
     }
   ],
-  "private_path_and_secret_scan": "passed",
-  "manual_frontend_import_after_update": "not_retested"
+  "sampling_interval_seconds": 1,
+  "frontend_import": "automated_edge",
+  "limitations": [
+    "Thermal throttling",
+    "One seed per mode",
+    "No continuous playback or listening review",
+    "I2V test used divisible_by 2 on already aligned 1344x768 input. Final resize uses 1 and passed preview tests."
+  ]
 }

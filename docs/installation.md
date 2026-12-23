@@ -35,16 +35,20 @@
 
 ### 下载完整性
 
-```text
-FL2VA INT8 e889202c41dafb67b10d67b97f0d8541508036a6090af23425a5c2615d03c47a
-Ref2VA INT8 9255f52b6677845ad238f20dfaafa94727053694127ab7f255c048f0f9365779
-FL2VA LoRA v1.0 08cfe946033af7d27719b964b6e0a0e50c32138daabbd6ce4137e23df6bf9980
-Ref2VA LoRA v1.1 e56863a7524e0300729cbb7b64cc8b548d90698c1abbf7d83898b0122fbe1e81
+[七份权重清单](../models-manifest.json)记录了本机实测文件的字节数、SHA256、下载地址和适用模式。文件取自固定测试环境，上游 main 可能更新。前三种模式共用五份权重，单独使用多参考也只需五份。
+
+从本仓库根目录运行下列命令，替换为包含 main.py 的 ComfyUI 目录。检查工具使用 Python 3.10+ 标准库。默认只读标准模型目录，额外模型路径或重命名文件需手动核对。
+
+```sh
+python tools/check_environment.py --comfy "D:/ComfyUI" --mode t2v
+python tools/check_environment.py --comfy "D:/ComfyUI" --port 8188 --sha256
 ```
+
+第一条检查文生文件名和大小。第二条在 ComfyUI 启动后按实际端口运行，检查四套节点注册情况和全部权重内容。哈希需要读取约 60.5 GiB 数据。出现 INCOMPLETE 时查看缺失项。通过检查后仍需执行实际生成验证 CUDA、量化算子和可用显存。
 
 ## 节点与启动
 
-安装KJNodes及其requirements，固定环境使用上表提交。需要MiniMaxChunkFeedForward、MiniMaxLowVRAMAttention、ModelMemoryUsageFactorOverride三个节点。[KJNodes](https://github.com/kijai/ComfyUI-KJNodes)
+安装KJNodes及其requirements，固定环境使用上表提交。需要MiniMaxChunkFeedForward、MiniMaxLowVRAMAttention、ModelMemoryUsageFactorOverride三个节点。单首帧与首尾帧另外使用同一插件的 ImageResizeKJv2。[KJNodes](https://github.com/kijai/ComfyUI-KJNodes)
 
 LoraLoaderModelOnly、H3条件、音视频潜变量拆分、编解码和视频保存来自匹配版本的ComfyUI。
 
@@ -55,3 +59,14 @@ LoraLoaderModelOnly、H3条件、音视频潜变量拆分、编解码和视频�
 导入JSON后核对每个模型文件名。参考模式在LoadImage中上传素材，再按提示词中的Picture编号匹配。图片名称是上传占位提示。
 
 遇到缺失节点时核对核心与KJNodes版本。找不到模型时检查目录、完整文件名与下载校验，再刷新模型列表。量化或注意力算子报错时核对本页软件组合。
+
+## 排查顺序
+
+| 现象 | 检查方法 |
+|---|---|
+| 图片节点标红 | 首次导入需上传自己的素材，替换所有占位图片 |
+| 找不到 PrimitiveInt 或 H3 条件节点 | 对照核心和前端版本，重启后重新导入 |
+| 缺少分块或缩放节点 | 核对 KJNodes 版本、启动白名单与导入日志 |
+| CUDA 内存不足 | 先恢复 124 帧、单任务、默认尺寸，关闭占用显存的程序。再逐项尝试提高分块，观察耗时 |
+| 生成慢且磁盘繁忙 | 检查系统可用内存、换页和后台进程，避免生成同时校验大文件 |
+| 排队只见预览 | 确认有声或无声保存节点至少启用一个 |

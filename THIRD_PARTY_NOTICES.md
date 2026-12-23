@@ -14,7 +14,7 @@
 
 ## ComfyUI与KJNodes
 
-ComfyUI提供核心执行、模型与LoRA加载、H3条件、采样和音视频节点。KJNodes提供前馈分块、注意力头分块、显存预留节点。两个项目使用GPL-3.0，使用者从上游安装。[ComfyUI](https://github.com/Comfy-Org/ComfyUI) · [KJNodes](https://github.com/kijai/ComfyUI-KJNodes)
+ComfyUI提供核心执行、模型与LoRA加载、H3条件、采样和音视频节点。KJNodes提供前馈分块、注意力头分块、显存预留及首尾帧等比缩放节点。两个项目使用GPL-3.0，使用者从上游安装。[ComfyUI](https://github.com/Comfy-Org/ComfyUI) · [KJNodes](https://github.com/kijai/ComfyUI-KJNodes)
 
 ## Qwen3-VL与示例媒体
 

@@ -11,11 +11,22 @@ Four native-768p ComfyUI workflows for an RTX 5070 Laptop 8GB GPU with approxima
 
 Defaults are 1344×768, 124 frames, 24 fps, 8 steps, Euler/simple, LoRA strength 1 and video/audio shifts 6/3. Both audio and silent save branches are included.
 
-## Measured runs
+v1.2.0 groups width, height, frame count and seed in one place. First-frame and first/last-frame workflows now preview proportional crops or padded images. Existing v1.1.0 weights work with this release. Check that KJNodes provides ImageResizeKJv2.
 
-On November 12, 2026, native-768p 124-frame audio examples completed in 8m44s for text-to-video and 9m59s for reference-to-video. Sampled total system RAM peaks were 29.846 and 30.172 GiB. Timings include model loading, encoding, sampling, decoding, saving and media checks.
+[English installation and troubleshooting](docs/guide.en.md) · [Shot templates](docs/prompts.md)
 
-Both samples were accepted by the maintainer. Eight-step first-frame and first/last-frame outputs, ten-second outputs, dialogue, repeated-run stability and other hardware still need validation. The second similar studio reference had limited effect on scene layout.
+## v1.2.0 measurements · December 22, 2026
+
+One 124-frame run per mode with audio and silent MP4 outputs enabled together.
+
+| Mode | Wall time (mm:ss) | System RAM peak | GPU memory peak |
+|---|---:|---:|---:|
+| Text | 9:02 | 29.834 GiB | 7663 MiB |
+| First frame | 9:50 | 30.529 GiB | 7407 MiB |
+| First and last frames | 10:32 | 29.916 GiB | 7363 MiB |
+| Multiple references | 10:28 | 30.074 GiB | 7680 MiB |
+
+The maintainer accepted the visual quality of all four samples. All eight files decoded successfully, with identical video frames within each pair. Thermal throttling and background disk activity limit timing comparisons. The second similar studio reference had limited influence on the layout. Dialogue, repeated runs and other hardware still need validation. [Validation data](docs/validation.json)
 
 ## Getting started
 
@@ -27,7 +38,7 @@ Both samples were accepted by the maintainer. Eight-step first-frame and first/l
 
 Select a SaveVideo node and press Ctrl+M to enable or disable that output. For a proposed 243-frame setup, use chunks 16/16 and retain the other sampling settings. The 243-frame eight-step configuration needs full validation.
 
-[Installation](docs/installation.md) · [Usage](docs/usage.md) · [Measurements](docs/benchmarks.md) · [Download release](https://github.com/win520-1206/ComfyUI-H3-LowVRAM-Workflows/releases/tag/v1.1.0)
+[Installation](docs/installation.md) · [Usage](docs/usage.md) · [Measurements](docs/benchmarks.md) · [Download release](https://github.com/win520-1206/ComfyUI-H3-LowVRAM-Workflows/releases/tag/v1.2.0)
 
 ## Coverage & Mentions
 
@@ -41,7 +52,7 @@ These articles reflect the project versions available when they were published. 
 
 ## Example and licensing
 
-[Download the AI-generated eight-step T2V sample](examples/ai-generated-t2v-8step.mp4)
+[Download the v1.1.0 AI-generated eight-step T2V sample](examples/ai-generated-t2v-8step.mp4)
 
 Original workflow arrangement, original prompts and documentation are MIT-licensed where the contributor has the right to license them. Models, software and media follow their applicable upstream terms. Read the H3 Community License, including its territory and use conditions.
 
